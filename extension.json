@@ -1,0 +1,40 @@
+{
+  "name": "section-forge",
+  "version": "1.0.0",
+  "command_name": "section-forge",
+  "extension_author": "Kazuma Matsumoto",
+  "original_author": "Kazuma Matsumoto",
+  "repo_url": "https://github.com/y637F9QQ2x/section-forge",
+  "help": "Section-backed file copy via NtExtendSection or paging auto-grow, zero NtWriteFile to destination.",
+  "long_help": "Two copy modes that avoid NtWriteFile entirely. Mode 0 (extend): creates a 1-byte file-backed section, maps with MEM_RESERVE, grows via NtExtendSection (MmExtendSection kernel path), copies through the view. Mode 1 (paging): creates destination section with MaximumSize = source size (kernel auto-grows file), copies view-to-view. Both modes: source read via page faults (zero IRP_MJ_READ), destination written by Modified Page Writer as System PID 4 (zero IRP_MJ_WRITE). x64 only.",
+  "entrypoint": "go",
+  "depends_on": "coff-loader",
+  "init": "",
+  "files": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "path": "section_forge.x64.o"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "mode",
+      "desc": "0 = extend (NtExtendSection), 1 = paging (MaximumSize auto-grow)",
+      "type": "short",
+      "optional": false
+    },
+    {
+      "name": "source",
+      "desc": "Source file path",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "destination",
+      "desc": "Destination file path",
+      "type": "string",
+      "optional": false
+    }
+  ]
+}
