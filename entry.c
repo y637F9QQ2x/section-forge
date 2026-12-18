@@ -145,6 +145,7 @@ typedef struct {
 
 #if defined(_WIN64) && !defined(TEST)
 
+#undef ISYSCALL11
 #define ISYSCALL11(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11) \
     (sc_prepare(e), ((NTSTATUS (*)(ULONG_PTR,ULONG_PTR,ULONG_PTR,ULONG_PTR, \
         ULONG_PTR,ULONG_PTR,ULONG_PTR,ULONG_PTR,ULONG_PTR,ULONG_PTR, \
@@ -649,6 +650,12 @@ void go(char *args, int len)
     wchar_t     srcNtPath[520], dstNtPath[520];
     BOF_USTR    srcUs, dstUs;
     BOF_OA      srcOa, dstOa;
+
+    /* Null-args guard (COFFLoader passes go(NULL, 0) with no arguments). */
+    if (!args || len < 2) {
+        BeaconPrintf(CALLBACK_ERROR, "no args");
+        g_init = 0; return;
+    }
 
     /* ---- Parse operator arguments ---------------------------------- */
     BeaconDataParse(&parser, args, len);

@@ -98,7 +98,3 @@ section_forge <mode> <source_path> <destination_path>
 - No special privileges required -- standard user FILE_WRITE_DATA access sufficient
 - Handle access masks minimized per operation
 - All handles and views cleaned up on all paths including errors
-
-## License
-
-MIT
